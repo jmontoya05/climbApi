@@ -2,6 +2,7 @@ package com.opa.climbapi.service.impl;
 
 import java.util.List;
 import org.springframework.stereotype.Service;
+import com.opa.climbapi.exception.ItemNotFoundException;
 import com.opa.climbapi.model.Item;
 import com.opa.climbapi.model.dto.in.ItemRequest;
 import com.opa.climbapi.model.dto.mapper.ItemMapper;
@@ -34,7 +35,7 @@ public class ItemService implements IItemService {
     @Override
     public void deleteItem(Long id) {
         Item item = itemRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Item not found"));
+                .orElseThrow(() -> new ItemNotFoundException("Item not found"));
         itemRepository.delete(item);
     }
 }

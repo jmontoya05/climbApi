@@ -6,6 +6,8 @@ import com.opa.climbapi.model.dto.out.ItemResponse;
 
 public interface IItemService {
     ItemResponse createItem(ItemRequest itemRequest);
+
     List<ItemResponse> getAllItems();
+
     void deleteItem(Long id);
 }
