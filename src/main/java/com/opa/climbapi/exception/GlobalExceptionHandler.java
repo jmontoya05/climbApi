@@ -16,9 +16,9 @@ import org.springframework.web.servlet.NoHandlerFoundException;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(ItemNotFoundException.class)
+    @ExceptionHandler({ItemNotFoundException.class, NotSetAvailableException.class})
     public ResponseEntity<ErrorResponse> handleItemNotFoundException(
-            ItemNotFoundException ex,
+            RuntimeException ex,
             HttpServletRequest request) {
 
         ErrorResponse errorResponse = ErrorResponse.builder()

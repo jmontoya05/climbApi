@@ -3,6 +3,7 @@ package com.opa.climbapi.service.impl;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import com.opa.climbapi.exception.NotSetAvailableException;
 import com.opa.climbapi.model.CalculationRecord;
 import com.opa.climbapi.model.Item;
 import com.opa.climbapi.model.dto.in.CalculationRequest;
@@ -43,7 +44,6 @@ public class CalculationService implements ICalculationService {
         int n = items.size();
 
         for (int mask = 0; mask < (1 << n); mask++) {
-            List<Item> currentSet = new ArrayList<>();
             double totalWeight = 0;
             double totalCalories = 0;
 
@@ -59,13 +59,16 @@ public class CalculationService implements ICalculationService {
                 if (totalWeight < bestWeight) {
                     bestWeight = totalWeight;
                     bestCalories = totalCalories;
-                    bestSet = currentSet;
                     bestSet = new ArrayList<>();
                     for (int i = 0; i < n; i++) {
                         if ((mask & (1 << i)) != 0) bestSet.add(items.get(i));
                     }
                 }
             }
+        }
+
+        if (bestSet.isEmpty()){
+            throw new NotSetAvailableException("No valid set found");
         }
 
         CalculationResponse result = CalculationResponse.builder()
