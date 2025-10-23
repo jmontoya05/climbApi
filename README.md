@@ -8,7 +8,9 @@ El módulo **climbApi** corresponde al **backend del sistema**, implementado en 
 
 Este servicio se encuentra actualmente **desplegado en AWS EC2**, accesible públicamente.
 
-📘 **Documentación:** [http://54.211.178.200:8080/api/v1/swagger-ui/index.html](http://54.211.178.200:8080/api/v1/swagger-ui/index.html)
+📘 **Documentación:** [Swagger](http://54.211.178.200:8080/api/v1/swagger-ui/index.html)
+🌐 **Frontend:** [ClimbWeb](http://54.211.178.200)  
+🔗 **Repositorio frontend:** [GitHub](https://github.com/jmontoya05/climbWeb)
 
 ---
 
@@ -162,5 +164,6 @@ Desarrollador y autor del proyecto **Risk Climbing Assistant** – Backend (*cli
 
 ## 🔗 Enlaces relacionados
 
-- 🖥️ **Frontend (React):** *[Pendiente – Repositorio próximamente disponible]*
-- 📘 **Documentación:** [http://54.211.178.200:8080/api/v1/swagger-ui/index.html](http://54.211.178.200:8080/api/v1/swagger-ui/index.html)
+📘 **Documentación:** [Swagger](http://54.211.178.200:8080/api/v1/swagger-ui/index.html)
+🌐 **Frontend:** [ClimbWeb](http://54.211.178.200)  
+🔗 **Repositorio frontend:** [GitHub](https://github.com/jmontoya05/climbWeb)
