@@ -3,6 +3,7 @@ package com.opa.climbapi.service.impl;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import com.opa.climbapi.exception.ItemsNotFoundException;
 import com.opa.climbapi.exception.NotSetAvailableException;
 import com.opa.climbapi.model.CalculationRecord;
 import com.opa.climbapi.model.Item;
@@ -28,11 +29,7 @@ public class CalculationService implements ICalculationService {
         List<Item> items = itemRepository.findAll();
 
         if (items.isEmpty()) {
-            return CalculationResponse.builder()
-                    .totalCalories(0.0)
-                    .totalWeight(0.0)
-                    .selectedItems(List.of())
-                    .build();
+            throw new ItemsNotFoundException("Items not found");
         }
 
         double minCalories = request.getMinCalories();
@@ -67,7 +64,7 @@ public class CalculationService implements ICalculationService {
             }
         }
 
-        if (bestSet.isEmpty()){
+        if (bestSet.isEmpty()) {
             throw new NotSetAvailableException("No valid set found");
         }
 

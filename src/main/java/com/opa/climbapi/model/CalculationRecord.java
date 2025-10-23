@@ -2,14 +2,7 @@ package com.opa.climbapi.model;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EntityListeners;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import lombok.AllArgsConstructor;
@@ -37,6 +30,11 @@ public class CalculationRecord {
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
-    @ManyToMany
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
+    @JoinTable(
+            name = "calculation_records_selected_items",
+            joinColumns = @JoinColumn(name = "calculation_record_id"),
+            inverseJoinColumns = @JoinColumn(name = "selected_items_id")
+    )
     private List<Item> selectedItems;
 }
