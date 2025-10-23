@@ -6,11 +6,11 @@
 
 El módulo **climbApi** corresponde al **backend del sistema**, implementado en **Java (Spring Boot)**, responsable de procesar los cálculos, administrar los elementos disponibles, y almacenar el historial de resultados generados por los usuarios.
 
-Este servicio se encuentra actualmente **desplegado en AWS EC2**, accesible públicamente.
+Este servicio se encuentra actualmente **desplegado en AWS Elastic Beanstalk**, accesible públicamente.
 
-📘 **Documentación:** [Swagger](http://54.211.178.200:8080/api/v1/swagger-ui/index.html)
-🌐 **Frontend:** [ClimbWeb](http://54.211.178.200)  
-🔗 **Repositorio frontend:** [GitHub](https://github.com/jmontoya05/climbWeb)
+📘 **Documentación:** [Swagger](https://climb-api.us-east-1.elasticbeanstalk.com/api/v1/swagger-ui/index.html)  
+🌐 **Frontend:** [ClimbWeb](https://main.d3i26gmbkj24mk.amplifyapp.com/)    
+🔗 **Repositorio frontend:** [GitHub](https://github.com/jmontoya05/climbWeb)  
 
 ---
 
@@ -73,7 +73,7 @@ Esto se logra gracias a que Spring Boot empaqueta la aplicación como un **.jar 
 | **H2 Database** | Base de datos embebida que permite persistir datos en un archivo local sin requerir servidor externo. |
 | **Swagger (springdoc-openapi)** | Generación automática de documentación interactiva. |
 | **Gradle** | Sistema de construcción utilizado para compilar, testear y empaquetar el proyecto. |
-| **AWS EC2 (Amazon Linux 2023)** | Entorno de despliegue en la nube, ofreciendo acceso público y escalabilidad. |
+| **AWS Elastic Beanstalk** | Entorno de despliegue en la nube, ofreciendo acceso público y escalabilidad. |
 
 ---
 
@@ -94,7 +94,7 @@ H2 es una **base de datos relacional ligera**, ideal para entornos de desarrollo
 
 ## 🚀 Endpoints principales
 
-**Base path:** `/api/v1`
+**Base path:** `https://climb-api.us-east-1.elasticbeanstalk.com/api/v1`
 
 | Método | Endpoint | Descripción |
 |---------|-----------|-------------|
@@ -104,7 +104,7 @@ H2 es una **base de datos relacional ligera**, ideal para entornos de desarrollo
 | `POST` | `/calculate` | Calcula el conjunto óptimo de elementos basado en los criterios de peso y calorías. |
 | `GET` | `/history` | Devuelve el historial de cálculos realizados exitosamente. |
 
-📘 Todos los endpoints están documentados y disponibles en [Swagger UI.](http://54.211.178.200:8080/api/v1/swagger-ui/index.html)  
+📘 Todos los endpoints están documentados y disponibles en [Swagger UI.](https://climb-api.us-east-1.elasticbeanstalk.com/api/v1/swagger-ui/index.html)  
 
 ---
 
@@ -144,8 +144,7 @@ Gracias al uso de **Spring Data JPA**, es posible cambiar de H2 a cualquier otra
 - 🧱 Migrar a arquitectura **hexagonal o limpia** para soportar mayor crecimiento.  
 - ☁️ Migrar la persistencia a **MySQL o PostgreSQL** alojado en **AWS RDS**.  
 - 🔄 Configurar **Nginx como reverse proxy** para manejo de HTTPS y caching.  
-- 📊 Integrar métricas y monitoreo con **Spring Actuator** o **AWS CloudWatch**.  
-- 🧩 Desplegar el frontend React en **AWS Amplify o S3 + CloudFront**.  
+- 📊 Integrar métricas y monitoreo con **Spring Actuator** o **AWS CloudWatch**.
 
 ---
 
@@ -164,6 +163,6 @@ Desarrollador y autor del proyecto **Risk Climbing Assistant** – Backend (*cli
 
 ## 🔗 Enlaces relacionados
 
-📘 **Documentación:** [Swagger](http://54.211.178.200:8080/api/v1/swagger-ui/index.html)
-🌐 **Frontend:** [ClimbWeb](http://54.211.178.200)  
+📘 **Documentación:** [Swagger](https://climb-api.us-east-1.elasticbeanstalk.com/api/v1/swagger-ui/index.html)
+🌐 **Frontend:** [ClimbWeb](https://main.d3i26gmbkj24mk.amplifyapp.com/)  
 🔗 **Repositorio frontend:** [GitHub](https://github.com/jmontoya05/climbWeb)
